@@ -1,4 +1,4 @@
-# Patronas: Agentic RAG Backend
+# Agentic RAG Backend
 
 An autonomous LLM agent system designed to transform unstructured documents into dynamic, queryable knowledge. This backend was specifically built to parse, process, and accurately query the *Cyber Ireland 2022 Report*.
 
