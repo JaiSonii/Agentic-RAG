@@ -1,12 +1,36 @@
 [project]
 name = "patronas"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Agentic RAG backend for the Cyber Ireland 2022 Report"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    # ── ETL ──────────────────────────────────────────────────────────────────
     "docling>=2.75.0",
-    "langchain>=1.2.10",
-    "langchain-core>=1.2.16",
-    "langchain-ollama>=1.0.1",
+    # ── Vector Store ─────────────────────────────────────────────────────────
+    "chromadb>=0.5.0",
+    "langchain-chroma>=0.1.4",
+    # ── LangChain core + Ollama ───────────────────────────────────────────────
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-ollama>=0.2.0",
+    "langchain-community>=0.3.0",
+    # ── API ───────────────────────────────────────────────────────────────────
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    # ── Utilities ─────────────────────────────────────────────────────────────
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.7.0",
+    "python-multipart>=0.0.22",
 ]
+
+[project.scripts]
+run-etl = "src.etl.main:main"
+run-api = "src.api.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

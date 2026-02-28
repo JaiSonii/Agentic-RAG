@@ -16,3 +16,6 @@ wheels/
 *.pdf
 *.xml
 extracted_images/
+chroma_db/
+temp_uploads/
+logs/
